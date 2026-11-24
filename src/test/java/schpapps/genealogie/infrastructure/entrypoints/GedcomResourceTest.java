@@ -19,7 +19,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
-import java.util.Collections;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -98,9 +97,9 @@ class GedcomResourceTest {
         final GedcomParsed gedcomParsedExpected = new GedcomParsed(fileNameProvided,
                 LocalDateTime.now(ZoneOffset.UTC),
                 null,
-                Collections.emptyList(),
-                Collections.emptyList(),
-                Collections.emptyList(),
+                List.of(),
+                List.of(),
+                List.of(),
                 rapportDiagnosticListExpected);
 
         when(fileUpload.filePath()).thenReturn(fichierGedcomProvided);
@@ -124,10 +123,10 @@ class GedcomResourceTest {
         final GedcomParsed gedcomParsedExpected = new GedcomParsed(fileNameProvided,
                 LocalDateTime.now(ZoneOffset.UTC),
                 null,
-                Collections.emptyList(),
-                Collections.emptyList(),
-                Collections.emptyList(),
-                Collections.emptyList());
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of());
 
         when(fileUpload.filePath()).thenReturn(fichierGedcomProvided);
         when(fileUpload.fileName()).thenReturn(fileNameProvided);
