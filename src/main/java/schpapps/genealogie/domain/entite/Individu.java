@@ -3,6 +3,7 @@ package schpapps.genealogie.domain.entite;
 import schpapps.genealogie.domain.valueobject.Sexe;
 
 import java.time.LocalDate;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -15,13 +16,19 @@ public class Individu {
 
     public final String id;
 
+    public final String idOrigine;
+
+    public final String idArbre;
+
     public final String nom;
 
     public final String prenom;
 
     public final Sexe sexe;
 
-    public final LocalDate dateNaissance;
+    public final List<Evenement> evenementList;
+
+    public final Map<String, String> attributComplementaireMap;
 
     /**
      * Constructeur valué.
@@ -37,7 +44,7 @@ public class Individu {
             final String prenom,
             final Sexe sexe,
             final LocalDate dateNaissance) {
-        this.id = id;
+        this.id = Objects.requireNonNull(id);
         this.nom = nom;
         this.prenom = prenom;
         this.sexe = sexe;
@@ -57,7 +64,7 @@ public class Individu {
             final String prenom,
             final Sexe sexe,
             final LocalDate dateNaissance) {
-        final String idGenere = PREFIXE_ID + UUID.randomUUID().toString();
+        final String idGenere = PREFIXE_ID + UUID.randomUUID();
 
         return new Individu(idGenere, nom, prenom, sexe, dateNaissance);
     }
