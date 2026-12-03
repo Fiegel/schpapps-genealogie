@@ -1,8 +1,10 @@
 package schpapps.genealogie.domain.entite;
 
+import schpapps.genealogie.domain.valueobject.NomIndividu;
 import schpapps.genealogie.domain.valueobject.Sexe;
 
-import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -15,51 +17,67 @@ public class Individu {
 
     public final String id;
 
-    public final String nom;
+    public final String idOrigine;
 
-    public final String prenom;
+    public final String idArbre;
 
     public final Sexe sexe;
 
-    public final LocalDate dateNaissance;
+    public final List<NomIndividu> nomList;
+
+    public final List<Evenement> evenementList;
+
+    public final List<String> idObjetMediaList;
+
+    public final Map<String, String> attributComplementaireMap;
 
     /**
      * Constructeur valué.
      *
-     * @param id L'identifiant technique.
-     * @param nom Le nom de naissance.
-     * @param prenom Le prénom.
+     * @param id L'identifiant technique, commençant par indi-.
+     * @param idOrigine L'identifiant original, si provient d'une source externe.
+     * @param idArbre L'identifiant technique de l'arbre généalogique propriétaire.
      * @param sexe Le sexe.
-     * @param dateNaissance La date de naissance.
+     * @param nomList La liste des noms.
+     * @param evenementList La liste des événements liés.
+     * @param idObjetMediaList La liste des identifiants des objets média liés.
+     * @param attributComplementaireMap La map des attributs complémentaires.
      */
     public Individu(final String id,
-            final String nom,
-            final String prenom,
+            final String idOrigine,
+            final String idArbre,
             final Sexe sexe,
-            final LocalDate dateNaissance) {
-        this.id = id;
-        this.nom = nom;
-        this.prenom = prenom;
-        this.sexe = sexe;
-        this.dateNaissance = dateNaissance;
+            final List<NomIndividu> nomList,
+            final List<Evenement> evenementList,
+            final List<String> idObjetMediaList,
+            final Map<String, String> attributComplementaireMap) {
+        this.id = Objects.requireNonNull(id);
+        this.idOrigine = idOrigine;
+        this.idArbre = Objects.requireNonNull(idArbre);
+        this.sexe = sexe == null ? Sexe.INCONNU : sexe;
+        this.nomList = nomList == null ? List.of() : List.copyOf(nomList);
+        this.evenementList = evenementList == null ? List.of() : List.copyOf(evenementList);
+        this.idObjetMediaList = idObjetMediaList == null ? List.of() : List.copyOf(idObjetMediaList);
+        this.attributComplementaireMap = attributComplementaireMap == null ? Map.of() : Map.copyOf(attributComplementaireMap);
     }
 
     /**
      * Génère un nouvel individu (génère aussi son identifiant technique indi-).
      *
-     * @param nom Le nom.
-     * @param prenom Le prénom.
+     * @param idOrigine L'identifiant original, si provient d'une source externe.
+     * @param idArbre L'identifiant technique de l'arbre généalogique propriétaire.
      * @param sexe Le sexe.
-     * @param dateNaissance La date de naissance.
+     * @param nomIndividu Un des noms de l'individu.
      * @return L'individu correspondant.
      */
-    public static Individu generer(final String nom,
-            final String prenom,
+    public static Individu generer(final String idOrigine,
+            final String idArbre,
             final Sexe sexe,
-            final LocalDate dateNaissance) {
-        final String idGenere = PREFIXE_ID + UUID.randomUUID().toString();
+            final NomIndividu nomIndividu) {
+        final String idGenere = PREFIXE_ID + UUID.randomUUID();
+        final List<NomIndividu> nomList = nomIndividu == null ? List.of() : List.of(nomIndividu);
 
-        return new Individu(idGenere, nom, prenom, sexe, dateNaissance);
+        return new Individu(idGenere, idOrigine, idArbre, sexe, nomList, List.of(), List.of(), Map.of());
     }
 
     @Override
@@ -77,10 +95,13 @@ public class Individu {
     public String toString() {
         return "Individu {"
                 + "id='" + id + '\''
-                + ", nom='" + nom + '\''
-                + ", prenom='" + prenom + '\''
+                + ", idOrigine='" + idOrigine + '\''
+                + ", idArbre='" + idArbre + '\''
                 + ", sexe=" + sexe
-                + ", dateNaissance=" + dateNaissance
+                + ", nomList=" + nomList
+                + ", evenementList=" + evenementList
+                + ", idObjetMediaList=" + idObjetMediaList
+                + ", attributComplementaireMap=" + attributComplementaireMap
                 + '}';
     }
 }
