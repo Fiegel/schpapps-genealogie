@@ -3,6 +3,7 @@ package schpapps.genealogie.domain.entite;
 import schpapps.genealogie.domain.valueobject.LienFiliation;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -27,6 +28,10 @@ public class Famille {
 
     public final List<Evenement> evenementList;
 
+    public final List<String> idObjetMediaList;
+
+    public final Map<String, String> attributComplementaireMap;
+
     /**
      * Constructeur valué.
      *
@@ -37,6 +42,8 @@ public class Famille {
      * @param idParent2 L'identifiant technique de l'individu "mère" / 2e parent.
      * @param enfantList La liste des enfants liés.
      * @param evenementList La liste des événements liés.
+     * @param idObjetMediaList La liste des identifiants techniques des objets médias liés.
+     * @param attributComplementaireMap La map des attributs complémentaires.
      */
     public Famille(final String id,
             final String idOrigine,
@@ -44,7 +51,9 @@ public class Famille {
             final String idParent1,
             final String idParent2,
             final List<LienFiliation> enfantList,
-            final List<Evenement> evenementList) {
+            final List<Evenement> evenementList,
+            final List<String> idObjetMediaList,
+            final Map<String, String> attributComplementaireMap) {
         this.id = Objects.requireNonNull(id);
         this.idOrigine = idOrigine;
         this.idArbre = Objects.requireNonNull(idArbre);
@@ -52,21 +61,31 @@ public class Famille {
         this.idParent2 = idParent2;
         this.enfantList = enfantList == null ? List.of() : List.copyOf(enfantList);
         this.evenementList = evenementList == null ? List.of() : List.copyOf(evenementList);
+        this.idObjetMediaList = idObjetMediaList == null ? List.of() : List.copyOf(idObjetMediaList);
+        this.attributComplementaireMap = attributComplementaireMap == null ? Map.of() : Map.copyOf(attributComplementaireMap);
     }
 
     /**
-     * Crée une nouvelle famille avec les parents en point de départ.
+     * Crée une nouvelle famille, avec un identifiant technique commençant par fami-.
      *
      * @param idOrigine L'identifiant de la famille dans la source externe d'origine.
      * @param idArbre L'identifiant technique de l'arbre propriétaire.
      * @param idParent1 L'identifiant technique du "père" / 1er parent.
      * @param idParent2 L'identifiant technique de la "mère" / 2e parent.
-     * @return La nouvelle famille avec des listes d'enfants et d'événements vides.
+     * @param enfantList La liste des liens de filiation.
+     * @param evenementList La liste des événements liés.
+     * @param idObjetMediaList La liste des identifiants techniques des objets média liés.
+     * @param attributComplementaireMap La map des attributs complémentaires.
+     * @return La nouvelle famille.
      */
-    public static Famille genererFromParents(final String idOrigine,
+    public static Famille generer(final String idOrigine,
             final String idArbre,
             final String idParent1,
-            final String idParent2) {
+            final String idParent2,
+            final List<LienFiliation> enfantList,
+            final List<Evenement> evenementList,
+            final List<String> idObjetMediaList,
+            final Map<String, String> attributComplementaireMap) {
         final String idGenere = PREFIXE_ID + UUID.randomUUID();
 
         return new Famille(idGenere,
@@ -74,29 +93,35 @@ public class Famille {
                 idArbre,
                 idParent1,
                 idParent2,
-                List.of(),
-                List.of());
+                enfantList,
+                evenementList,
+                idObjetMediaList,
+                attributComplementaireMap);
     }
 
-    /**
-     * Crée une nouvelle famille à partir d'une liste d'enfants.
-     *
-     * @param idOrigine L'identifiant de la famille dans la source externe d'origine.
-     * @param idArbre L'identifiant technique de l'arbre propriétaire.
-     * @param enfantList La liste des enfants liés à la famille.
-     * @return La nouvelle famille sans parents, ni événements.
-     */
-    public static Famille genererFromEnfants(final String idOrigine,
-            final String idArbre,
-            final List<LienFiliation> enfantList) {
-        final String idGenere = PREFIXE_ID + UUID.randomUUID();
+    @Override
+    public boolean equals(final Object o) {
+        if (!(o instanceof final Famille famille)) return false;
+        return Objects.equals(id, famille.id);
+    }
 
-        return new Famille(idGenere,
-                idOrigine,
-                idArbre,
-                null,
-                null,
-                enfantList,
-                List.of());
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
+
+    @Override
+    public String toString() {
+        return "Famille{"
+                + "id='" + id + '\''
+                + ", idOrigine='" + idOrigine + '\''
+                + ", idArbre='" + idArbre + '\''
+                + ", idParent1='" + idParent1 + '\''
+                + ", idParent2='" + idParent2 + '\''
+                + ", enfantList=" + enfantList
+                + ", evenementList=" + evenementList
+                + ", idObjetMediaList=" + idObjetMediaList
+                + ", attributComplementaireMap=" + attributComplementaireMap
+                + '}';
     }
 }

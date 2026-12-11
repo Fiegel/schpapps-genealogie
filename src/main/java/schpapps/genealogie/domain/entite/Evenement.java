@@ -37,7 +37,8 @@ public class Evenement {
      * @param lieu Les informations du lieu.
      * @param note Une note.
      */
-    public Evenement(final String id, final TypeEvenement type,
+    public Evenement(final String id,
+            final TypeEvenement type,
             final String valeur,
             final DateGenealogique date,
             final Lieu lieu,

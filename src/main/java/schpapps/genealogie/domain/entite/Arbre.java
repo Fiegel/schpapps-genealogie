@@ -46,7 +46,7 @@ public class Arbre {
      * @return Le nouvel arbre correspondant.
      */
     public static Arbre generer(final String nom, final String nomFichierOrigine) {
-        final String idGenere = PREFIXE_ID + UUID.randomUUID().toString();
+        final String idGenere = PREFIXE_ID + UUID.randomUUID();
         final LocalDateTime maintenant = LocalDateTime.now(ZoneOffset.UTC);
 
         return new Arbre(idGenere, nom, nomFichierOrigine, maintenant);

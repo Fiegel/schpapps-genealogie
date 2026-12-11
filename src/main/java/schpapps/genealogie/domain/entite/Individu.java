@@ -40,7 +40,7 @@ public class Individu {
      * @param sexe Le sexe.
      * @param nomList La liste des noms.
      * @param evenementList La liste des événements liés.
-     * @param idObjetMediaList La liste des identifiants des objets média liés.
+     * @param idObjetMediaList La liste des identifiants techniques des objets média liés.
      * @param attributComplementaireMap La map des attributs complémentaires.
      */
     public Individu(final String id,
@@ -67,17 +67,29 @@ public class Individu {
      * @param idOrigine L'identifiant original, si provient d'une source externe.
      * @param idArbre L'identifiant technique de l'arbre généalogique propriétaire.
      * @param sexe Le sexe.
-     * @param nomIndividu Un des noms de l'individu.
+     * @param nomList La liste des noms de l'individu.
+     * @param evenementList La liste des événements liés.
+     * @param idObjetMediaList La liste des identifiants technique des objets média liés.
+     * @param attributComplementaireMap La map des attributs complémentaires.
      * @return L'individu correspondant.
      */
     public static Individu generer(final String idOrigine,
             final String idArbre,
             final Sexe sexe,
-            final NomIndividu nomIndividu) {
+            final List<NomIndividu> nomList,
+            final List<Evenement> evenementList,
+            final List<String> idObjetMediaList,
+            final Map<String, String> attributComplementaireMap) {
         final String idGenere = PREFIXE_ID + UUID.randomUUID();
-        final List<NomIndividu> nomList = nomIndividu == null ? List.of() : List.of(nomIndividu);
 
-        return new Individu(idGenere, idOrigine, idArbre, sexe, nomList, List.of(), List.of(), Map.of());
+        return new Individu(idGenere,
+                idOrigine,
+                idArbre,
+                sexe,
+                nomList,
+                evenementList,
+                idObjetMediaList,
+                attributComplementaireMap);
     }
 
     @Override

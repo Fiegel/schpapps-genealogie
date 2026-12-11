@@ -23,4 +23,5 @@ public interface IndividuRepository {
      * @return L'individu trouvé.
      */
     Optional<Individu> getById(final String id);
+
 }
