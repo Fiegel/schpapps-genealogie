@@ -1,12 +1,9 @@
 package schpapps.genealogie.domain.ports.outbound;
 
 import schpapps.genealogie.domain.entite.Individu;
-import schpapps.genealogie.domain.valueobject.Sexe;
 
-import java.time.LocalDate;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -19,7 +16,7 @@ public class InMemoryIndividuRepository implements IndividuRepository {
     public InMemoryIndividuRepository() {
         individuMap = new ConcurrentHashMap<>();
 
-        getTestData().forEach(individu -> individuMap.put(individu.id, individu));
+//        getTestData().forEach(individu -> individuMap.put(individu.id, individu));
     }
 
     @Override
@@ -32,10 +29,10 @@ public class InMemoryIndividuRepository implements IndividuRepository {
         return Optional.ofNullable(individuMap.get(id));
     }
 
-    private Set<Individu> getTestData() {
-        final Individu jeremyFiegel = Individu.generer("Fiegel", "Jérémy", Sexe.HOMME, LocalDate.of(1984, 11, 9));
-        final Individu gertrudePetit = Individu.generer("Petit", "Gertrude", Sexe.FEMME, LocalDate.of(1982, 4, 2));
-
-        return Set.of(jeremyFiegel, gertrudePetit);
-    }
+//    private Set<Individu> getTestData() {
+//        final Individu jeremyFiegel = Individu.generer("Fiegel", "Jérémy", Sexe.HOMME, LocalDate.of(1984, 11, 9));
+//        final Individu gertrudePetit = Individu.generer("Petit", "Gertrude", Sexe.FEMME, LocalDate.of(1982, 4, 2));
+//
+//        return Set.of(jeremyFiegel, gertrudePetit);
+//    }
 }

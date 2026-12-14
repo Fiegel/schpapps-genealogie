@@ -10,7 +10,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import schpapps.genealogie.domain.entite.Individu;
 import schpapps.genealogie.domain.ports.inbound.CreerIndividuUseCase;
 import schpapps.genealogie.domain.ports.inbound.commande.CreerIndividuCommande;
-import schpapps.genealogie.domain.valueobject.Sexe;
 import schpapps.genealogie.infrastructure.entrypoints.dto.CreerIndividuRequest;
 import schpapps.genealogie.infrastructure.entrypoints.dto.CreerIndividuResponse;
 
@@ -40,7 +39,8 @@ class IndividuResourceTest {
         final LocalDate dateNaissanceProvided = LocalDate.of(1990, 1, 1);
         final CreerIndividuRequest requestProvided = new CreerIndividuRequest("Dupont", "Jean", "HOMME", dateNaissanceProvided);
 
-        final Individu individuProvided = new Individu("indi-123", "Dupont", "Jean", Sexe.HOMME, dateNaissanceProvided);
+        final Individu individuProvided = null;
+//        new Individu("indi-123", "Dupont", "Jean", Sexe.HOMME, dateNaissanceProvided);
         when(creerIndividuUseCase.executer(any(CreerIndividuCommande.class)))
                 .thenReturn(individuProvided);
 

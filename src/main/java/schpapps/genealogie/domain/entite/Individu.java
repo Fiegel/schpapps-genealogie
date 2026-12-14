@@ -1,10 +1,10 @@
 package schpapps.genealogie.domain.entite;
 
+import schpapps.genealogie.domain.valueobject.AttributComplementaire;
 import schpapps.genealogie.domain.valueobject.NomIndividu;
 import schpapps.genealogie.domain.valueobject.Sexe;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -29,7 +29,7 @@ public class Individu {
 
     public final List<String> idObjetMediaList;
 
-    public final Map<String, String> attributComplementaireMap;
+    public final List<AttributComplementaire> attributComplementaireList;
 
     /**
      * Constructeur valué.
@@ -41,7 +41,7 @@ public class Individu {
      * @param nomList La liste des noms.
      * @param evenementList La liste des événements liés.
      * @param idObjetMediaList La liste des identifiants techniques des objets média liés.
-     * @param attributComplementaireMap La map des attributs complémentaires.
+     * @param attributComplementaireList La liste des attributs complémentaires.
      */
     public Individu(final String id,
             final String idOrigine,
@@ -50,7 +50,7 @@ public class Individu {
             final List<NomIndividu> nomList,
             final List<Evenement> evenementList,
             final List<String> idObjetMediaList,
-            final Map<String, String> attributComplementaireMap) {
+            final List<AttributComplementaire> attributComplementaireList) {
         this.id = Objects.requireNonNull(id);
         this.idOrigine = idOrigine;
         this.idArbre = Objects.requireNonNull(idArbre);
@@ -58,7 +58,7 @@ public class Individu {
         this.nomList = nomList == null ? List.of() : List.copyOf(nomList);
         this.evenementList = evenementList == null ? List.of() : List.copyOf(evenementList);
         this.idObjetMediaList = idObjetMediaList == null ? List.of() : List.copyOf(idObjetMediaList);
-        this.attributComplementaireMap = attributComplementaireMap == null ? Map.of() : Map.copyOf(attributComplementaireMap);
+        this.attributComplementaireList = attributComplementaireList == null ? List.of() : List.copyOf(attributComplementaireList);
     }
 
     /**
@@ -70,7 +70,7 @@ public class Individu {
      * @param nomList La liste des noms de l'individu.
      * @param evenementList La liste des événements liés.
      * @param idObjetMediaList La liste des identifiants technique des objets média liés.
-     * @param attributComplementaireMap La map des attributs complémentaires.
+     * @param attributComplementaireList La liste des attributs complémentaires.
      * @return L'individu correspondant.
      */
     public static Individu generer(final String idOrigine,
@@ -79,7 +79,7 @@ public class Individu {
             final List<NomIndividu> nomList,
             final List<Evenement> evenementList,
             final List<String> idObjetMediaList,
-            final Map<String, String> attributComplementaireMap) {
+            final List<AttributComplementaire> attributComplementaireList) {
         final String idGenere = PREFIXE_ID + UUID.randomUUID();
 
         return new Individu(idGenere,
@@ -89,7 +89,7 @@ public class Individu {
                 nomList,
                 evenementList,
                 idObjetMediaList,
-                attributComplementaireMap);
+                attributComplementaireList);
     }
 
     @Override
@@ -113,7 +113,7 @@ public class Individu {
                 + ", nomList=" + nomList
                 + ", evenementList=" + evenementList
                 + ", idObjetMediaList=" + idObjetMediaList
-                + ", attributComplementaireMap=" + attributComplementaireMap
+                + ", attributComplementaireList=" + attributComplementaireList
                 + '}';
     }
 }

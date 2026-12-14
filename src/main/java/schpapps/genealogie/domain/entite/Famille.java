@@ -1,9 +1,9 @@
 package schpapps.genealogie.domain.entite;
 
+import schpapps.genealogie.domain.valueobject.AttributComplementaire;
 import schpapps.genealogie.domain.valueobject.LienFiliation;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -30,7 +30,7 @@ public class Famille {
 
     public final List<String> idObjetMediaList;
 
-    public final Map<String, String> attributComplementaireMap;
+    public final List<AttributComplementaire> attributComplementaireList;
 
     /**
      * Constructeur valué.
@@ -43,7 +43,7 @@ public class Famille {
      * @param enfantList La liste des enfants liés.
      * @param evenementList La liste des événements liés.
      * @param idObjetMediaList La liste des identifiants techniques des objets médias liés.
-     * @param attributComplementaireMap La map des attributs complémentaires.
+     * @param attributComplementaireList La liste des attributs complémentaires.
      */
     public Famille(final String id,
             final String idOrigine,
@@ -53,7 +53,7 @@ public class Famille {
             final List<LienFiliation> enfantList,
             final List<Evenement> evenementList,
             final List<String> idObjetMediaList,
-            final Map<String, String> attributComplementaireMap) {
+            final List<AttributComplementaire> attributComplementaireList) {
         this.id = Objects.requireNonNull(id);
         this.idOrigine = idOrigine;
         this.idArbre = Objects.requireNonNull(idArbre);
@@ -62,7 +62,7 @@ public class Famille {
         this.enfantList = enfantList == null ? List.of() : List.copyOf(enfantList);
         this.evenementList = evenementList == null ? List.of() : List.copyOf(evenementList);
         this.idObjetMediaList = idObjetMediaList == null ? List.of() : List.copyOf(idObjetMediaList);
-        this.attributComplementaireMap = attributComplementaireMap == null ? Map.of() : Map.copyOf(attributComplementaireMap);
+        this.attributComplementaireList = attributComplementaireList == null ? List.of() : List.copyOf(attributComplementaireList);
     }
 
     /**
@@ -75,7 +75,7 @@ public class Famille {
      * @param enfantList La liste des liens de filiation.
      * @param evenementList La liste des événements liés.
      * @param idObjetMediaList La liste des identifiants techniques des objets média liés.
-     * @param attributComplementaireMap La map des attributs complémentaires.
+     * @param attributComplementaireList La liste des attributs complémentaires.
      * @return La nouvelle famille.
      */
     public static Famille generer(final String idOrigine,
@@ -85,7 +85,7 @@ public class Famille {
             final List<LienFiliation> enfantList,
             final List<Evenement> evenementList,
             final List<String> idObjetMediaList,
-            final Map<String, String> attributComplementaireMap) {
+            final List<AttributComplementaire> attributComplementaireList) {
         final String idGenere = PREFIXE_ID + UUID.randomUUID();
 
         return new Famille(idGenere,
@@ -96,7 +96,7 @@ public class Famille {
                 enfantList,
                 evenementList,
                 idObjetMediaList,
-                attributComplementaireMap);
+                attributComplementaireList);
     }
 
     @Override
@@ -121,7 +121,7 @@ public class Famille {
                 + ", enfantList=" + enfantList
                 + ", evenementList=" + evenementList
                 + ", idObjetMediaList=" + idObjetMediaList
-                + ", attributComplementaireMap=" + attributComplementaireMap
+                + ", attributComplementaireList=" + attributComplementaireList
                 + '}';
     }
 }

@@ -6,7 +6,8 @@ import java.util.List;
 /**
  * Un fichier Gedcom parsé et vérifié techniquement.
  *
- * @param filename Le nom du fichier uploadé.
+ * @param nomArbre Le nom de l'arbre qui va être créé.
+ * @param nomFichier Le nom du fichier uploadé.
  * @param dateUpload La date de l'upload.
  * @param header Les informations de l'entité "Header".
  * @param individuList La liste des entités "Individu".
@@ -14,7 +15,9 @@ import java.util.List;
  * @param objetMediaList La liste des entités "Objet Média".
  * @param rapportDiagnosticList La liste des erreurs détectées dans le fichier.
  */
-public record GedcomParsed(String filename,
+public record GedcomParsed(
+        String nomArbre,
+        String nomFichier,
         LocalDateTime dateUpload,
         HeaderParsed header,
         List<IndividuParsed> individuList,

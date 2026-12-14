@@ -8,6 +8,7 @@ public enum TypeFiliation {
     BIOLOGIQUE,
     ADOPTION,
     TUTELLE,
+    SCELLEMENT,
     INCONNU
 
 }

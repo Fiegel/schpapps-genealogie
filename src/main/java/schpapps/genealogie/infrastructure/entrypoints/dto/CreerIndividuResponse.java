@@ -2,6 +2,8 @@ package schpapps.genealogie.infrastructure.entrypoints.dto;
 
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 import schpapps.genealogie.domain.entite.Individu;
+import schpapps.genealogie.domain.valueobject.NomIndividu;
+import schpapps.genealogie.domain.valueobject.TypeEvenement;
 
 import java.time.LocalDate;
 
@@ -38,10 +40,29 @@ public record CreerIndividuResponse(
      * @return Les données de la réponse.
      */
     public static CreerIndividuResponse from(final Individu individu) {
+        String nom = "";
+        String prenom = "";
+        LocalDate dateNaissance = null;
+
+        if (!individu.nomList.isEmpty()) {
+            final NomIndividu nomIndividu = individu.nomList.getFirst();
+            nom = nomIndividu.nomFamille();
+            prenom = nomIndividu.prenom();
+        }
+
+        if (!individu.evenementList.isEmpty()) {
+            dateNaissance = individu.evenementList.stream()
+                    .filter(evenement -> evenement.type == TypeEvenement.NAISSANCE)
+                    .filter(evenement -> evenement.date != null)
+                    .findFirst()
+                    .map(dateGenealogique -> dateGenealogique.date.dateDebut())
+                    .orElse(null);
+        }
+
         return new CreerIndividuResponse(individu.id,
-                individu.nom,
-                individu.prenom,
+                nom,
+                prenom,
                 individu.sexe.name(),
-                individu.dateNaissance);
+                dateNaissance);
     }
 }

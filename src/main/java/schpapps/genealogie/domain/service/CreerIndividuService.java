@@ -1,10 +1,14 @@
 package schpapps.genealogie.domain.service;
 
+import schpapps.genealogie.domain.entite.Evenement;
 import schpapps.genealogie.domain.entite.Individu;
 import schpapps.genealogie.domain.ports.inbound.CreerIndividuUseCase;
 import schpapps.genealogie.domain.ports.inbound.commande.CreerIndividuCommande;
 import schpapps.genealogie.domain.ports.outbound.IndividuRepository;
-import schpapps.genealogie.domain.valueobject.Sexe;
+import schpapps.genealogie.domain.valueobject.*;
+
+import java.util.List;
+import java.util.Map;
 
 import static java.lang.System.Logger.Level.INFO;
 
@@ -28,10 +32,32 @@ public class CreerIndividuService implements CreerIndividuUseCase {
 
     @Override
     public Individu executer(final CreerIndividuCommande commande) {
-        final Individu individuToSave = Individu.generer(commande.nom(),
+        final NomIndividu nomIndividu = new NomIndividu(TypeNom.NAISSANCE,
+                commande.prenom() + " " + commande.nom(),
+                commande.nom(),
+                null,
                 commande.prenom(),
+                null,
+                null,
+                null);
+
+        final Evenement evenement = Evenement.generer(TypeEvenement.NAISSANCE,
+                null,
+                new DateGenealogique(commande.dateNaissance().toString(),
+                        CalendrierGenealogique.GREGORIEN,
+                        TypeDate.EXACTE,
+                        commande.dateNaissance(),
+                        null),
+                null,
+                null);
+
+        final Individu individuToSave = Individu.generer(null,
+                "test",
                 Sexe.getByName(commande.sexe()),
-                commande.dateNaissance());
+                List.of(nomIndividu),
+                List.of(evenement),
+                List.of(),
+                Map.of());
 
         individuRepository.save(individuToSave);
 

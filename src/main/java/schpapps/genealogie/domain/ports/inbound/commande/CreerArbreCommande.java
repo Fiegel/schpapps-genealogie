@@ -3,7 +3,6 @@ package schpapps.genealogie.domain.ports.inbound.commande;
 import schpapps.genealogie.domain.valueobject.*;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * La commande de création d'un arbre généalogique.
@@ -54,7 +53,7 @@ public record CreerArbreCommande(
             List<NomIndividu> nomList,
             List<Evenement> evenementList,
             List<String> idObjetMediaList,
-            Map<String, String> attributComplementaireMap) {
+            List<AttributComplementaire> attributComplementaireList) {
 
         /**
          * Constructeur avec validation des données.
@@ -63,7 +62,7 @@ public record CreerArbreCommande(
             nomList = nomList == null ? List.of() : List.copyOf(nomList);
             evenementList = evenementList == null ? List.of() : List.copyOf(evenementList);
             idObjetMediaList = idObjetMediaList == null ? List.of() : List.copyOf(idObjetMediaList);
-            attributComplementaireMap = attributComplementaireMap == null ? Map.of() : Map.copyOf(attributComplementaireMap);
+            attributComplementaireList = attributComplementaireList == null ? List.of() : List.copyOf(attributComplementaireList);
 
             if (id == null || id.isBlank()) {
                 throw new IllegalArgumentException("L'identifiant source ne peut pas être vide.");
@@ -84,7 +83,7 @@ public record CreerArbreCommande(
      * @param enfantList La liste des individus "enfants" liés.
      * @param evenementList La liste des événements liés.
      * @param idObjetMediaList La liste des identifiants des objets média liés.
-     * @param attributComplementaireMap La map des attributs complémentaires liés.
+     * @param attributComplementaireList La liste des attributs complémentaires liés.
      */
     public record Famille(
             String id,
@@ -93,7 +92,7 @@ public record CreerArbreCommande(
             List<LienFiliation> enfantList,
             List<Evenement> evenementList,
             List<String> idObjetMediaList,
-            Map<String, String> attributComplementaireMap) {
+            List<AttributComplementaire> attributComplementaireList) {
 
         /**
          * Constructeur avec validation des données.
@@ -102,7 +101,7 @@ public record CreerArbreCommande(
             enfantList = enfantList == null ? List.of() : List.copyOf(enfantList);
             evenementList = evenementList == null ? List.of() : List.copyOf(evenementList);
             idObjetMediaList = idObjetMediaList == null ? List.of() : List.copyOf(idObjetMediaList);
-            attributComplementaireMap = attributComplementaireMap == null ? Map.of() : Map.copyOf(attributComplementaireMap);
+            attributComplementaireList = attributComplementaireList == null ? List.of() : List.copyOf(attributComplementaireList);
 
             if (id == null || id.isBlank()) {
                 throw new IllegalArgumentException("L'identifiant source ne peut pas être vide.");
@@ -128,12 +127,15 @@ public record CreerArbreCommande(
             String valeur,
             DateGenealogique date,
             Lieu lieu,
-            String note) {
+            String note,
+            List<AttributComplementaire> attributComplementaireList) {
 
         /**
          * Constructeur avec validation des données.
          */
         public Evenement {
+            attributComplementaireList = attributComplementaireList == null ? List.of() : List.copyOf(attributComplementaireList);
+
             if (type == null) {
                 throw new IllegalArgumentException("Le type d'événement ne peut pas être null.");
             }
@@ -175,20 +177,20 @@ public record CreerArbreCommande(
      * @param titre Le titre.
      * @param cheminFichier Le chemin du fichier dans la source externe d'origine.
      * @param format Le format.
-     * @param attributComplementaireMap La map des attributs complémentaires liés.
+     * @param attributComplementaireList La liste des attributs complémentaires liés.
      */
     public record ObjetMedia(
             String id,
             String titre,
             String cheminFichier,
             String format,
-            Map<String, String> attributComplementaireMap) {
+            List<AttributComplementaire> attributComplementaireList) {
 
         /**
          * Constructeur avec validation des données.
          */
         public ObjetMedia {
-            attributComplementaireMap = attributComplementaireMap == null ? Map.of() : Map.copyOf(attributComplementaireMap);
+            attributComplementaireList = attributComplementaireList == null ? List.of() : List.copyOf(attributComplementaireList);
 
             if (id == null || id.isBlank()) {
                 throw new IllegalArgumentException("L'identifiant source ne peut pas être vide.");

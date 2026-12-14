@@ -29,6 +29,7 @@ public enum GedcomTag {
     BAS_MITZVAH("BASM"),
     BENEDICTION("BENE"),
     BIRTH("BIRT"),
+    BLESSING("BLES"),
     BURIAL("BURI"),
     CALL_NUMBER("CALL"),
     CASTE("CAST"),
@@ -151,6 +152,20 @@ public enum GedcomTag {
     private static final Set<GedcomTag> GEDCOM_TAG_LEVEL_0_SET = Set.of(HEADER, TRAILER, INDIVIDUAL, FAMILY, SOURCE, REPOSITORY, NOTE, OBJECT, SHARED_NOTE, SUBMITTER);
     private static final Map<String, GedcomTag> GEDCOM_TAG_ENTITE_BY_NAME_MAP = GEDCOM_TAG_LEVEL_0_SET.stream().collect(Collectors.toUnmodifiableMap(GedcomTag::getTagName, Function.identity()));
 
+    private static final Set<GedcomTag> GEDCOM_TAG_EVENEMENT_SET = Set.of(
+            // Individu - Etat civil et cycle de vie
+            BIRTH, DEATH, BURIAL, CREMATION, ADOPTION, TITLE, EDUCATION, FACT,
+            // Individu - Religion et sacrements
+            CHRISTENING, CHRISTENING_ADULT, BAPTISM, BAPTISM_MORMON, CONFIRMATION, FIRST_COMMUNION, BLESSING, ORDINATION, BAR_MITZVAH, BAS_MITZVAH, RELIGION,
+            // Individu - Vie civil, juridique et migrations
+            EMIGRATION, IMMIGRATION, NATURALIZATION, GRADUATION, RETIREMENT, PROBATE, WILL, OCCUPATION, EDUCATION, NATIONALITY,
+            // Famille - Union et fiancailles
+            MARRIAGE, ENGAGEMENT, MARRIAGE_BANNS, MARRIAGE_CONTRACT, MARRIAGE_LICENSE, MARRIAGE_SETTLEMENT,
+            // Famille - Separation et fin d'union
+            DIVORCE, DIVORCE_FILED, MARRIAGE_ANNULMENT,
+            // Partagé
+            CENSUS, RESIDENCE, EVENT);
+
     /**
      * Constructeur.
      *
@@ -182,5 +197,15 @@ public enum GedcomTag {
      */
     public static GedcomTag getByEntiteTagName(final String tagName) {
         return GEDCOM_TAG_ENTITE_BY_NAME_MAP.get(tagName);
+    }
+
+    /**
+     * Teste un tag pour savoir s'il s'agit d'un tag de type "événement" individuel ou familial.
+     *
+     * @param tagName Le nom du tag à tester.
+     * @return True s'il s'agit d'un tag d'événement.
+     */
+    public static boolean isTagEvenement(final String tagName) {
+        return GEDCOM_TAG_EVENEMENT_SET.contains(getByTagName(tagName));
     }
 }

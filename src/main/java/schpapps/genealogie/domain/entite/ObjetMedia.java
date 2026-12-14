@@ -1,6 +1,8 @@
 package schpapps.genealogie.domain.entite;
 
-import java.util.Map;
+import schpapps.genealogie.domain.valueobject.AttributComplementaire;
+
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -23,7 +25,7 @@ public class ObjetMedia {
 
     public final String format;
 
-    public final Map<String, String> attributComplementaireMap;
+    public final List<AttributComplementaire> attributComplementaireList;
 
     /**
      * Constructeur valué.
@@ -34,7 +36,7 @@ public class ObjetMedia {
      * @param titre Le titre du média.
      * @param cheminFichier Le chemin du fichier.
      * @param format Le format.
-     * @param attributComplementaireMap La map des attributs complémentaires.
+     * @param attributComplementaireList La liste des attributs complémentaires.
      */
     public ObjetMedia(final String id,
             final String idOrigine,
@@ -42,14 +44,14 @@ public class ObjetMedia {
             final String titre,
             final String cheminFichier,
             final String format,
-            final Map<String, String> attributComplementaireMap) {
+            final List<AttributComplementaire> attributComplementaireList) {
         this.id = Objects.requireNonNull(id);
         this.idOrigine = idOrigine;
         this.idArbre = Objects.requireNonNull(idArbre);
         this.titre = titre;
         this.cheminFichier = cheminFichier;
         this.format = format;
-        this.attributComplementaireMap = attributComplementaireMap == null ? Map.of() : Map.copyOf(attributComplementaireMap);
+        this.attributComplementaireList = attributComplementaireList == null ? List.of() : List.copyOf(attributComplementaireList);
     }
 
     /**
@@ -60,7 +62,7 @@ public class ObjetMedia {
      * @param titre Le titre du média.
      * @param cheminFichier Le chemin du fichier.
      * @param format Le format.
-     * @param attributComplementaireMap La map des attributs complémentaires.
+     * @param attributComplementaireList La liste des attributs complémentaires.
      * @return Le nouvel objet média.
      */
     public static ObjetMedia generer(final String idOrigine,
@@ -68,7 +70,7 @@ public class ObjetMedia {
             final String titre,
             final String cheminFichier,
             final String format,
-            final Map<String, String> attributComplementaireMap) {
+            final List<AttributComplementaire> attributComplementaireList) {
         final String idGenere = PREFIXE_ID + UUID.randomUUID();
 
         return new ObjetMedia(idGenere,
@@ -77,7 +79,7 @@ public class ObjetMedia {
                 titre,
                 cheminFichier,
                 format,
-                attributComplementaireMap);
+                attributComplementaireList);
     }
 
     @Override
@@ -100,7 +102,7 @@ public class ObjetMedia {
                 + ", titre='" + titre + '\''
                 + ", cheminFichier='" + cheminFichier + '\''
                 + ", format='" + format + '\''
-                + ", attributComplementaireMap=" + attributComplementaireMap
+                + ", attributComplementaireList=" + attributComplementaireList
                 + '}';
     }
 }

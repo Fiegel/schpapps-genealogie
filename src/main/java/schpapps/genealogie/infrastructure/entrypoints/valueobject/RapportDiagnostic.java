@@ -189,6 +189,25 @@ public record RapportDiagnostic(int lineNumber, SeveriteRapportDiagnostic severi
     }
 
     /**
+     * Génère un rapport de détection d'un individu déclaré en tant qu'enfant dans une famille, mais qui ne possède pas de lien FAMC réciproque.
+     *
+     * @param lineNumberFamille Le numéro de ligne de déclaration de la famille.
+     * @param idFamille L'identifiant de la famille déclarant l'enfant.
+     * @param lineNumberIndividu Le numéro de ligne de déclaration de l'individu concerné.
+     * @param idIndividu L'identifiant de l'individu déclaré comme enfant auquel il manque le lien FAMC.
+     * @return Un rapport INFO de diagnostic de lien non réciproque.
+     */
+    public static RapportDiagnostic genererRapportLienFamcNonReciproque(final int lineNumberFamille,
+            final String idFamille,
+            final int lineNumberIndividu,
+            final String idIndividu) {
+        return new RapportDiagnostic(lineNumberFamille,
+                SeveriteRapportDiagnostic.INFO,
+                PREFIXE_LIGNE + lineNumberFamille + LIGNE_SEPARATEUR
+                        + "Le lien FAMC entre la famille " + idFamille + " et l'individu " + idIndividu + " (déclaré ligne " + lineNumberIndividu + ") n'est pas réciproque");
+    }
+
+    /**
      * Génère un rapport de détection d'une extraction automatique d'un objet média interne à une famille ou un individu.
      *
      * @param lineNumber Le numéro de la ligne de l'entité qui possédait l'objet média en interne.

@@ -1,7 +1,6 @@
 package schpapps.genealogie.infrastructure.persistence.mapper;
 
 import schpapps.genealogie.domain.entite.Individu;
-import schpapps.genealogie.domain.valueobject.Sexe;
 import schpapps.genealogie.infrastructure.persistence.model.IndividuModel;
 
 /**
@@ -19,16 +18,16 @@ public final class IndividuMapper {
      * @return Le modèle équivalent.
      */
     public static IndividuModel toModel(final Individu individu) {
-        if(individu == null) {
+        if (individu == null) {
             return null;
         }
 
         final IndividuModel individuModel = new IndividuModel();
         individuModel.setId(individu.id);
-        individuModel.setNom(individu.nom);
-        individuModel.setPrenom(individu.prenom);
-        individuModel.setSexe(individu.sexe.name());
-        individuModel.setDateNaissance(individu.dateNaissance);
+//        individuModel.setNom(individu.nom);
+//        individuModel.setPrenom(individu.prenom);
+//        individuModel.setSexe(individu.sexe.name());
+//        individuModel.setDateNaissance(individu.dateNaissance);
 
         return individuModel;
     }
@@ -40,14 +39,15 @@ public final class IndividuMapper {
      * @return L'entité du domain équivalente.
      */
     public static Individu toDomain(final IndividuModel individuModel) {
-        if(individuModel == null) {
+        if (individuModel == null) {
             return null;
         }
 
-        return new Individu(individuModel.getId(),
-                individuModel.getNom(),
-                individuModel.getPrenom(),
-                Sexe.getByName(individuModel.getSexe()),
-                individuModel.getDateNaissance());
+        return null;
+//        new Individu(individuModel.getId(),
+//                individuModel.getNom(),
+//                individuModel.getPrenom(),
+//                Sexe.getByName(individuModel.getSexe()),
+//                individuModel.getDateNaissance());
     }
 }

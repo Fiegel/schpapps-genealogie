@@ -1,9 +1,11 @@
 package schpapps.genealogie.domain.entite;
 
+import schpapps.genealogie.domain.valueobject.AttributComplementaire;
 import schpapps.genealogie.domain.valueobject.DateGenealogique;
 import schpapps.genealogie.domain.valueobject.Lieu;
 import schpapps.genealogie.domain.valueobject.TypeEvenement;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -27,6 +29,8 @@ public class Evenement {
 
     public final String note;
 
+    public final List<AttributComplementaire> attributComplementaireList;
+
     /**
      * Constructeur valué.
      *
@@ -36,19 +40,22 @@ public class Evenement {
      * @param date Les indications temporelles.
      * @param lieu Les informations du lieu.
      * @param note Une note.
+     * @param attributComplementaireList Une liste d'attributs complémentaires.
      */
     public Evenement(final String id,
             final TypeEvenement type,
             final String valeur,
             final DateGenealogique date,
             final Lieu lieu,
-            final String note) {
+            final String note,
+            final List<AttributComplementaire> attributComplementaireList) {
         this.id = id;
         this.type = type;
         this.valeur = valeur;
         this.date = date;
         this.lieu = lieu;
         this.note = note;
+        this.attributComplementaireList = attributComplementaireList == null ? List.of() : List.copyOf(attributComplementaireList);
     }
 
     /**
@@ -59,16 +66,18 @@ public class Evenement {
      * @param date Les indications temporelles.
      * @param lieu Les informations du lieu.
      * @param note Une note.
+     * @param attributComplementaireList Une liste d'attributs complémentaires.
      * @return Le nouvel événement.
      */
     public static Evenement generer(final TypeEvenement type,
             final String valeur,
             final DateGenealogique date,
             final Lieu lieu,
-            final String note) {
+            final String note,
+            final List<AttributComplementaire> attributComplementaireList) {
         final String idGenere = PREFIXE_ID + UUID.randomUUID();
 
-        return new Evenement(idGenere, type, valeur, date, lieu, note);
+        return new Evenement(idGenere, type, valeur, date, lieu, note, attributComplementaireList);
     }
 
     @Override
@@ -91,6 +100,7 @@ public class Evenement {
                 + ", date=" + date
                 + ", lieu=" + lieu
                 + ", note='" + note + '\''
+                + ", attributComplementaireList=" + attributComplementaireList
                 + '}';
     }
 }

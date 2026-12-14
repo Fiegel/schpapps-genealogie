@@ -29,7 +29,7 @@ class GedcomResourceIT {
                 .post("/api/gedcom/import")
                 .then()
                 .statusCode(200)
-                .body("filename", equalTo(tempFile.getName()))
+                .body("nomFichier", equalTo(tempFile.getName()))
                 .body("dateUpload", notNullValue())
 
                 .body("header", notNullValue())
@@ -42,20 +42,32 @@ class GedcomResourceIT {
                 .body("individuList", hasSize(1))
                 .body("individuList[0].id", equalTo("@I1@"))
                 .body("individuList[0].lineNumber", equalTo(3))
-                .body("individuList[0].nomComplet", equalTo("Jean /DUPONT/"))
+                .body("individuList[0].sexe", equalTo("M"))
+                .body("individuList[0].nomList", hasSize(1))
+                .body("individuList[0].nomList[0].nomComplet", equalTo("Jean /DUPONT/"))
+                .body("individuList[0].nomList[0].nomFamille", equalTo("DUPONT"))
+                .body("individuList[0].nomList[0].prenom", equalTo("Jean"))
                 .body("individuList[0].idFamilleEnfantList", hasSize(1))
-                .body("individuList[0].idFamilleEnfantList[0]", equalTo("@F1@"))
+                .body("individuList[0].idFamilleEnfantList[0].idFamilleEnfant", equalTo("@F1@"))
+                .body("individuList[0].idFamilleEnfantList[0].type", equalTo("birth"))
                 .body("individuList[0].idFamilleParentList", emptyCollectionOf(String.class))
+                .body("individuList[0].evenementList", hasSize(1))
+                .body("individuList[0].evenementList[0].tag", equalTo("BIRT"))
+                .body("individuList[0].evenementList[0].dateBrute", equalTo("26 JAN 1928"))
+                .body("individuList[0].evenementList[0].lieuBrut", equalTo("Baerendorf,67320,Bas-Rhin,,FRANCE,"))
                 .body("individuList[0].informationComplementaireList", emptyCollectionOf(InformationComplementaire.class))
 
                 .body("familleList", hasSize(1))
                 .body("familleList[0].id", equalTo("@F1@"))
-                .body("familleList[0].lineNumber", equalTo(6))
+                .body("familleList[0].lineNumber", equalTo(12))
                 .body("familleList[0].idIndividuParent1", nullValue())
                 .body("familleList[0].idIndividuParent2", nullValue())
                 .body("familleList[0].idIndividuEnfantList", hasSize(1))
                 .body("familleList[0].idIndividuEnfantList[0]", equalTo("@I1@"))
-                .body("familleList[0].informationComplementaireList", emptyCollectionOf(InformationComplementaire.class))
+                .body("familleList[0].informationComplementaireList", hasSize(1))
+                .body("familleList[0].informationComplementaireList[0].lineNumber", equalTo(14))
+                .body("familleList[0].informationComplementaireList[0].tag", equalTo("NCHI"))
+                .body("familleList[0].informationComplementaireList[0].valeur", equalTo("1"))
 
                 .body("rapportDiagnosticList", emptyCollectionOf(RapportDiagnostic.class));
     }
@@ -139,9 +151,16 @@ class GedcomResourceIT {
                     1 CHAR UTF-8
                     0 @I1@ INDI
                     1 NAME Jean /DUPONT/
+                    2 GIVN Jean
+                    2 SURN DUPONT
+                    1 SEX M
+                    1 BIRT
+                    2 DATE 26 JAN 1928
+                    2 PLAC Baerendorf,67320,Bas-Rhin,,FRANCE,
                     1 FAMC @F1@
                     0 @F1@ FAM
                     1 CHIL @I1@
+                    1 NCHI 1
                     0 TRLR
                     """;
 

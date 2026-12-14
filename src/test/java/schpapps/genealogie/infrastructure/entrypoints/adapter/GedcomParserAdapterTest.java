@@ -44,8 +44,14 @@ class GedcomParserAdapterTest {
                     1 CHAR UTF-8
                     0 @I1@ INDI
                     1 NAME Jean /DUPONT/
+                    2 GIVN Jean
+                    2 SURN DUPONT
                     1 SEX M
+                    1 BIRT
+                    2 DATE 26 JAN 1928
+                    2 PLAC Baerendorf,67320,Bas-Rhin,,FRANCE,
                     1 FAMS @F1@
+                    1 NMR 123
                     0 @I2@ INDI
                     1 NAME Marie-Jeanne /DUPONT/
                     1 SEX F
@@ -62,7 +68,7 @@ class GedcomParserAdapterTest {
 
             // Then
             assertThat(gedcomParsedActual).isNotNull();
-            assertThat(gedcomParsedActual.filename()).isEqualTo(filenameProvided);
+            assertThat(gedcomParsedActual.nomFichier()).isEqualTo(filenameProvided);
             assertThat(gedcomParsedActual.header()).isNotNull();
             assertThat(gedcomParsedActual.rapportDiagnosticList()).isEmpty();
             assertThat(gedcomParsedActual.individuList()).hasSize(2);
@@ -71,36 +77,60 @@ class GedcomParserAdapterTest {
             final IndividuParsed individuParentParsedActual = gedcomParsedActual.individuList().getFirst();
             assertThat(individuParentParsedActual.id()).isEqualTo("@I1@");
             assertThat(individuParentParsedActual.lineNumber()).isEqualTo(3);
-            assertThat(individuParentParsedActual.nomComplet()).isEqualTo("Jean /DUPONT/");
+            assertThat(individuParentParsedActual.sexe()).isEqualTo("M");
+            assertThat(individuParentParsedActual.nomList()).hasSize(1);
             assertThat(individuParentParsedActual.idFamilleEnfantList()).isEmpty();
             assertThat(individuParentParsedActual.idFamilleParentList()).containsExactly("@F1@");
+            assertThat(individuParentParsedActual.evenementList()).hasSize(1);
             assertThat(individuParentParsedActual.informationComplementaireList()).hasSize(1)
                     .first()
-                    .hasFieldOrPropertyWithValue("lineNumber", 5)
-                    .hasFieldOrPropertyWithValue("tag", "SEX")
-                    .hasFieldOrPropertyWithValue("valeur", "M");
+                    .hasFieldOrPropertyWithValue("lineNumber", 12)
+                    .hasFieldOrPropertyWithValue("tag", "NMR")
+                    .hasFieldOrPropertyWithValue("valeur", "123");
+
+            final NomIndividuParsed nomIndividuParentParsedActual = individuParentParsedActual.nomList().getFirst();
+            assertThat(nomIndividuParentParsedActual.nomComplet()).isEqualTo("Jean /DUPONT/");
+            assertThat(nomIndividuParentParsedActual.type()).isBlank();
+            assertThat(nomIndividuParentParsedActual.nomFamille()).isEqualTo("DUPONT");
+            assertThat(nomIndividuParentParsedActual.particule()).isBlank();
+            assertThat(nomIndividuParentParsedActual.prenom()).isEqualTo("Jean");
+            assertThat(nomIndividuParentParsedActual.surnom()).isBlank();
+            assertThat(nomIndividuParentParsedActual.prefixe()).isBlank();
+            assertThat(nomIndividuParentParsedActual.suffixe()).isBlank();
+
+            final EvenementParsed evenementParentParsedActual = individuParentParsedActual.evenementList().getFirst();
+            assertThat(evenementParentParsedActual.tag()).isEqualTo("BIRT");
+            assertThat(evenementParentParsedActual.valeur()).isBlank();
+            assertThat(evenementParentParsedActual.dateBrute()).isEqualTo("26 JAN 1928");
+            assertThat(evenementParentParsedActual.lieuBrut()).isEqualTo("Baerendorf,67320,Bas-Rhin,,FRANCE,");
+            assertThat(evenementParentParsedActual.note()).isBlank();
 
             final IndividuParsed individuEnfantParsedActual = gedcomParsedActual.individuList().getLast();
             assertThat(individuEnfantParsedActual.id()).isEqualTo("@I2@");
-            assertThat(individuEnfantParsedActual.lineNumber()).isEqualTo(7);
-            assertThat(individuEnfantParsedActual.nomComplet()).isEqualTo("Marie-Jeanne /DUPONT/");
-            assertThat(individuEnfantParsedActual.idFamilleEnfantList()).containsExactly("@F1@");
+            assertThat(individuEnfantParsedActual.lineNumber()).isEqualTo(13);
+            assertThat(individuEnfantParsedActual.sexe()).isEqualTo("F");
+            assertThat(individuEnfantParsedActual.nomList()).hasSize(1);
+            assertThat(individuEnfantParsedActual.idFamilleEnfantList()).hasSize(1);
             assertThat(individuEnfantParsedActual.idFamilleParentList()).isEmpty();
-            assertThat(individuEnfantParsedActual.informationComplementaireList()).hasSize(1)
-                    .first()
-                    .hasFieldOrPropertyWithValue("lineNumber", 9)
-                    .hasFieldOrPropertyWithValue("tag", "SEX")
-                    .hasFieldOrPropertyWithValue("valeur", "F");
+            assertThat(individuEnfantParsedActual.evenementList()).isEmpty();
+            assertThat(individuEnfantParsedActual.informationComplementaireList()).isEmpty();
+
+            final NomIndividuParsed nomIndividuEnfantParsedActual = individuEnfantParsedActual.nomList().getFirst();
+            assertThat(nomIndividuEnfantParsedActual.nomComplet()).isEqualTo("Marie-Jeanne /DUPONT/");
+
+            final LienFamilleEnfantParsed lienFamilleEnfantParsedActual = individuEnfantParsedActual.idFamilleEnfantList().getFirst();
+            assertThat(lienFamilleEnfantParsedActual.idFamilleEnfant()).isEqualTo("@F1@");
+            assertThat(lienFamilleEnfantParsedActual.type()).isEqualTo("birth");
 
             final FamilleParsed familleParsedActual = gedcomParsedActual.familleList().getFirst();
             assertThat(familleParsedActual.id()).isEqualTo("@F1@");
-            assertThat(familleParsedActual.lineNumber()).isEqualTo(11);
+            assertThat(familleParsedActual.lineNumber()).isEqualTo(17);
             assertThat(familleParsedActual.idIndividuParent1()).isEqualTo("@I1@");
             assertThat(familleParsedActual.idIndividuParent2()).isNull();
             assertThat(familleParsedActual.idIndividuEnfantList()).containsExactly("@I2@");
             assertThat(familleParsedActual.informationComplementaireList()).hasSize(1)
                     .first()
-                    .hasFieldOrPropertyWithValue("lineNumber", 14)
+                    .hasFieldOrPropertyWithValue("lineNumber", 20)
                     .hasFieldOrPropertyWithValue("tag", "NCHI")
                     .hasFieldOrPropertyWithValue("valeur", "1");
         }
@@ -131,8 +161,11 @@ class GedcomParserAdapterTest {
             assertThat(gedcomParsedActual.familleList()).isEmpty();
             assertThat(gedcomParsedActual.rapportDiagnosticList()).isEmpty();
 
-            final String nomFormateActual = gedcomParsedActual.individuList().getFirst().nomComplet();
-            assertThat(nomFormateActual).isEqualTo("Renée /DUPONT/");
+            final IndividuParsed individuParsedActual = gedcomParsedActual.individuList().getFirst();
+            assertThat(individuParsedActual.nomList()).hasSize(1);
+
+            final NomIndividuParsed nomIndividuParsedActual = individuParsedActual.nomList().getFirst();
+            assertThat(nomIndividuParsedActual.nomComplet()).isEqualTo("Renée /DUPONT/");
         }
     }
 
